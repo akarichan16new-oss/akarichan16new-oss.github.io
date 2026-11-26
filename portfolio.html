@@ -2162,6 +2162,135 @@ section.block { padding-block: 44px; }
 .key3d:hover img { transform: translateY(-16px) rotate(-8deg) scale(1.05); animation-play-state: paused; transition: transform .2s; }
 @media (max-width: 420px) { .key3d img { width: 84px; } .k3-shadow { top: 68px; } }
 @media (prefers-reduced-motion: reduce) { .key3d { opacity: 1; } .keypad.in .key3d, .keypad.in .key3d img, .keypad.in .k3-shadow { animation: none; } }
+/* =============================================================
+   🏠 HOME REDESIGN (overrides the older home styles above)
+   ============================================================= */
+/* layout: fills one screen; card hangs from the top, text centred vertically */
+#home.hero {
+  min-height: calc(100svh - 150px);   /* hero + the walking chibi strip fill the first screen (no half-hidden chibi) */
+  padding-block: 96px 40px;
+  grid-template-columns: minmax(230px, 300px) minmax(0, 620px);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+}
+#home .badge-zone { --strap: 210px; --card-w: 236px; align-self: start; height: calc(var(--strap) + 400px); margin-top: -96px; }
+
+/* ID card: simplified, no awkward wraps */
+#home .badge { padding: 22px 16px 16px; }
+#home .badge-name { font-size: 21px; margin-top: 12px; white-space: nowrap; }
+#home .badge-role { font: 700 12.5px/1.3 var(--body); color: #B0306F; margin-top: 4px; white-space: nowrap; }
+#home .badge-meta { font: 600 11.5px/1.3 var(--body); color: var(--ink-soft); margin-top: 2px; white-space: nowrap; }
+#home .badge-code { height: 18px; width: 64%; margin-top: 10px; }
+
+/* availability badge */
+#home .open-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  margin-bottom: 14px;
+  font: 700 13px/1 var(--display);
+  color: #9D2A62;
+  background: #FFF;
+  border: 2px dashed #F3A6C8;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(194, 64, 127, .12);
+  transform: rotate(-1.5deg);
+}
+#home .hi { display: block; margin-bottom: 4px; }
+#home .name { font-size: clamp(40px, 4.4vw, 66px); margin: 2px 0 10px; }
+#home .role { max-width: 600px; font: 600 clamp(15px, 1.15vw, 17.5px)/1.55 var(--body); color: var(--ink-soft); }
+#home .role span:not(.sep) { white-space: nowrap; }
+
+/* buttons: darker pink for contrast (white on #C2407F ≈ 4.9:1) */
+#home .btns { margin-top: 22px; gap: 14px; }
+#home .btn-pink { background: #C2407F; }
+#home .btn-pink:hover { background: #A93670; }
+
+/* round sticker icon links */
+#home .socials { list-style: none; display: flex; gap: 12px; margin-top: 18px; padding: 0; }
+#home .socials a {
+  display: grid; place-items: center;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 3px 0 var(--ink);
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+#home .socials li:nth-child(1) a { background: #E0EDFF; }
+#home .socials li:nth-child(2) a { background: #F1E8FF; }
+#home .socials li:nth-child(3) a { background: #FFE4EC; }
+#home .socials a:hover { transform: translate(-1px, -2px) rotate(-6deg); box-shadow: 3px 5px 0 var(--ink); }
+#home .socials svg { width: 20px; height: 20px; }
+
+/* short sticky note: only a slight tilt so it stays readable */
+#home .sticky { max-width: 520px; margin-top: 30px; padding: 22px 24px 18px; transform: rotate(-1deg); }
+#home .sticky p { font-size: 15px; line-height: 1.6; color: var(--ink); }
+#home .sticky::after { width: 24px; height: 24px; }
+#home .sticky .tape { width: 90px; height: 26px; margin-left: -45px; top: -12px; }
+#home .sticky { animation-name: hero-up-note-soft; }
+@keyframes hero-up-note-soft { from { opacity: 0; transform: translateY(26px) rotate(-1deg); } to { opacity: 1; transform: rotate(-1deg); } }
+
+/* pastel pill chips with a filled dot (replaces the hole-punch labels) */
+#home .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; padding: 0; }
+#home .chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px;
+  font: 600 12.5px/1 var(--display);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--c) 16%, #fff);
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, #fff);
+  border-radius: 999px;
+  transform: none;
+}
+#home .chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); border: 0; position: static; margin: 0; }
+#home .more-link {
+  display: inline-block; margin-top: 12px;
+  font: 700 14px/1.2 var(--display);
+  color: #9D2A62;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+#home .more-link:hover { color: var(--ink); }
+
+/* visible focus for keyboard users */
+#home a:focus-visible, #home .portrait:focus-visible, .nav a:focus-visible, .home-badge:focus-visible {
+  outline: 3px solid #9D2A62;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+#home .socials a:focus-visible { border-radius: 50%; }
+
+/* text fades up in order (7 items now) */
+#home .intro > :nth-child(7) { animation-delay: 3.1s; }
+
+/* full About text, now in the About section */
+.about-me {
+  max-width: 760px; margin: 0 auto 34px; padding: 22px 26px;
+  background: #fff; border: 2px solid #F6CADB; border-radius: 20px;
+  box-shadow: 0 10px 24px rgba(122, 32, 74, .08);
+  scroll-margin-top: 100px;
+}
+.about-me h3 { font: 700 22px/1.2 var(--display); color: #9D2A62; margin-bottom: 8px; }
+.about-me p { font-size: 15.5px; line-height: 1.65; color: var(--ink); }
+.about-me p + p { margin-top: 8px; }
+
+/* 📱 mobile: card on top, everything centred */
+@media (max-width: 900px) {
+  #home.hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-top: 90px; gap: 18px; min-height: auto; }
+  #home .badge-zone { order: 1; --strap: 160px; --card-w: 220px; height: calc(var(--strap) + 380px); margin-top: -90px; }
+  #home .intro { order: 2; display: flex; flex-direction: column; align-items: center; }
+  #home .btns, #home .socials, #home .chips { justify-content: center; }
+  #home .sticky { margin-inline: auto; text-align: center; }
+  #home .role span:not(.sep) { white-space: normal; }
+}
+@media (max-width: 420px) {
+  #home .sep { display: block; height: 0; overflow: hidden; }
+  #home .btns .btn { padding: 10px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .sticky { animation: none; }
+}
 </style>
 </head>
 
@@ -2189,9 +2318,12 @@ section.block { padding-block: 44px; }
 
   <main>
     <!-- ===================== HERO ===================== -->
+    <!-- ===================== HERO (redesigned) =====================
+         CHANGED: simpler ID card, one big name, short sticky note, pill skill chips,
+         "open to roles" badge, social icon links, accessible colours + focus states -->
     <section class="hero wrap" id="home">
 
-      <!-- LEFT: 🪪 hanging name card on two straps (drops in; drag it anywhere, even upside down) -->
+      <!-- LEFT: 🪪 hanging name card on two straps (KEPT: signature element; drag it anywhere) -->
       <div class="badge-zone">
         <!-- the two straps are drawn by the code (section 9); ✏️ change the strap words in STRAP_TEXT there -->
         <svg class="straps" id="straps" width="1" height="1" aria-hidden="true">
@@ -2203,21 +2335,16 @@ section.block { padding-block: 44px; }
           <div class="clip" aria-hidden="true"></div>
           <div class="badge" id="badge">
             <div class="badge-hole" aria-hidden="true"></div>
-            <div class="badge-head">PORTFOLIO <span>♡</span> 2026</div>
-            <!--
-              🖼️ CARD PHOTO: images/card-photo.png (shown first)
-                 images/card-cartoon.png (revealed when you hover over the photo)
-              Change the src="" below to use other pictures.
-            -->
+            <!-- 🖼️ CARD PHOTO: images/card-photo.png (first) + images/card-cartoon.png (on hover / tap) -->
             <div class="portrait badge-photo" id="portrait" role="img" tabindex="0"
                  aria-label="Photo of Aye Nyein Thu. Hover or tap to see the illustrated version.">
               <div class="layer layer-real"><img src="images/card-photo.png" alt="" draggable="false" /></div>
               <div class="layer layer-cartoon"><img src="images/card-cartoon.png" alt="" draggable="false" /></div>
             </div>
-            <!-- ✏️ name card text -->
+            <!-- CHANGED: card is simplified to name + course + uni + barcode (no long wrapping lines) -->
             <p class="badge-name">Aye Nyein Thu</p>
-            <p class="badge-role">Business &amp; Data Analytics Graduate</p>
-            <p class="badge-meta">MSc Business Management &amp; Data Analytics<br/>University of the West of England · Bristol, UK</p>
+            <p class="badge-role">MSc Business &amp; Data Analytics</p>
+            <p class="badge-meta">UWE Bristol</p>
             <div class="badge-code" aria-hidden="true"></div>
           </div>
         </div>
@@ -2225,37 +2352,49 @@ section.block { padding-block: 44px; }
 
       <!-- RIGHT: intro -->
       <div class="intro">
+        <!-- NEW: availability badge -->
+        <p class="open-badge"><span aria-hidden="true">✨</span> Open to graduate roles 2026</p>
         <span class="hi">Hello, I'm</span>
-        <!-- ✏️ your name -->
+        <!-- ✏️ your name (the only big name on the page) -->
         <h1 class="name">Aye Nyein Thu</h1>
-        <!-- ✏️ your role line -->
-        <div class="role">Business &amp; Data Analytics Graduate · Bristol, UK</div>
+        <!-- CHANGED: new subtitle; each part stays on one line when it wraps -->
+        <p class="role">
+          <span>MSc Business &amp; Data Analytics student</span><span class="sep" aria-hidden="true"> · </span><span>BSc Data Science &amp; AI (First Class Honours)</span><span class="sep" aria-hidden="true"> · </span><span>Bristol, UK</span>
+        </p>
 
         <div class="btns">
-          <!-- 📄 opens cv.pdf (keep it in the same folder; replace the file to update your CV) -->
+          <!-- 📄 opens cv.pdf. CHANGED: darker pink for readable white text -->
           <a class="btn btn-pink" href="cv.pdf" target="_blank" rel="noopener">View CV</a>
           <a class="btn btn-white" href="#portfolio">View Projects →</a>
         </div>
 
-        <!-- about me (professional) -->
+        <!-- NEW: round sticker icon links -->
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/aye-nyein-thu-b078a7390" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-1.8 3.4-1.8 3.6 0 4.24 2.2 4.24 5.1v6.2h-4v-5.5c0-1.3-.03-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9v5.6h-4v-11Z"/></svg></a></li>
+          <li><a href="https://github.com/akarichan16new-oss" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></li>
+          <li><a href="mailto:ayenyeinthujob@gmail.com" aria-label="Email ayenyeinthujob@gmail.com" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6.5L20.5 7"/></svg></a></li>
+        </ul>
+
+        <!-- CHANGED: short sticky note (full About text moved to the About section) -->
         <div class="sticky">
           <span class="tape plain" aria-hidden="true"></span>
-          <h2>About me</h2>
-          <!-- ✏️ edit your introduction -->
-          <p>I'm a Business and Data Analytics graduate based in Bristol, currently completing an MSc in Business Management and Data Analytics at UWE, building on a BSc in Data Science and Artificial Intelligence.</p>
-          <p>I turn data into clear, practical insights that support better business decisions, from cleaning and modelling data in Python and SQL to presenting findings in Power BI and Tableau. Customer-facing roles in fast-paced hospitality have strengthened my communication, teamwork and problem-solving.</p>
-          <p>I'm looking for a graduate or entry-level role in business or data analytics.</p>
-
-          <!-- ✏️ your skills: add/remove <span class="tag"> -->
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">Excel</span>
-            <span class="tag">Tableau</span>
-            <span class="tag">Pandas</span>
-            <span class="tag">Scikit-learn</span>
-          </div>
+          <!-- ✏️ edit your short intro -->
+          <p>I turn data into clear, practical insights using Python, SQL, Power BI and Tableau — looking for a graduate or entry-level role in business or data analytics.</p>
+          <!-- CHANGED: pastel pill chips with a filled dot (✏️ add/remove <li>; --c is the dot colour) -->
+          <ul class="tags chips" aria-label="Skills">
+            <li class="chip" style="--c:#F472B6">Python</li>
+            <li class="chip" style="--c:#A78BFA">SQL</li>
+            <li class="chip" style="--c:#F59E0B">Power BI</li>
+            <li class="chip" style="--c:#34D399">Excel</li>
+            <li class="chip" style="--c:#60A5FA">Tableau</li>
+            <li class="chip" style="--c:#FB7185">Pandas</li>
+            <li class="chip" style="--c:#2DD4BF">Scikit-learn</li>
+          </ul>
+          <!-- NEW: scrolls to the full About text -->
+          <a class="more-link" href="#about-me">Read more about me →</a>
         </div>
       </div>
     </section>
@@ -2282,6 +2421,14 @@ section.block { padding-block: 44px; }
       <div class="wrap">
         <h2 class="title-label reveal">University Projects</h2>
         <p class="subtitle reveal">from lecture hall to real-world data ✿</p>
+
+        <!-- 🙋 ABOUT ME (moved here from the home section) ✏️ edit your introduction -->
+        <div class="about-me reveal" id="about-me">
+          <h3>About me</h3>
+          <p>I'm a Business and Data Analytics graduate based in Bristol, currently completing an MSc in Business Management and Data Analytics at UWE, building on a BSc in Data Science and Artificial Intelligence.</p>
+          <p>I turn data into clear, practical insights that support better business decisions, from cleaning and modelling data in Python and SQL to presenting findings in Power BI and Tableau. Customer-facing roles in fast-paced hospitality have strengthened my communication, teamwork and problem-solving.</p>
+          <p>I'm looking for a graduate or entry-level role in business or data analytics.</p>
+        </div>
 
         <!-- 🎓 UNIVERSITY ACHIEVEMENTS: slides move to the left every few seconds.
              ✏️ To add another achievement, copy one <article class="ach-slide"> block. -->
@@ -2844,7 +2991,7 @@ document.querySelectorAll('.project .link.live').forEach((a) => {
   const badge = document.getElementById('badge');
   const svg = document.getElementById('straps');
   if (!zone || !lanyard || !badge || !svg) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;   // reduced motion: card hangs still, no swinging
 
   // ✏️ settings
   const STRAP_TEXT = 'AYE NYEIN THU ✿ PORTFOLIO ✿ AYE NYEIN THU ✿ PORTFOLIO ✿ AYE NYEIN THU ✿';
@@ -2888,7 +3035,7 @@ document.querySelectorAll('.project .link.live').forEach((a) => {
   const rot = (x, y, a) => ({ x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a) });
 
   badge.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('a')) return;
+    if (reduce || e.target.closest('a')) return;
     const o = zoneOrigin();
     const local = rot(e.clientX - o.x - clip.x, e.clientY - o.y - clip.y, -ang);
     grab = { lx: local.x, ly: local.y, x: e.clientX - o.x, y: e.clientY - o.y, vx: 0, vy: 0 };
@@ -3008,7 +3155,13 @@ document.querySelectorAll('.project .link.live').forEach((a) => {
   }
   // first frame: straps drawn, card waiting above; drop starts after the intro curtain
   drawStraps(0.016); render();
-  setTimeout(() => { last = performance.now(); started = last; requestAnimationFrame(tick); }, reduce ? 0 : 1500);
+  if (reduce) {                                  // no animation: draw the straps once (settled) and stop
+    badge.style.cursor = 'default';
+    for (let i = 0; i < 60; i++) drawStraps(0.016);
+    render();
+    return;
+  }
+  setTimeout(() => { last = performance.now(); started = last; requestAnimationFrame(tick); }, 1500);
 })();
 /* =============================================================
    10. 🎓 ACHIEVEMENT SLIDES: always move to the left
